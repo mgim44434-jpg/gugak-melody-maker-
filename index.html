@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>국악 랜덤 장단 카드 게임</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: #111;
+    color: white;
+    text-align: center;
+    overflow: hidden;
+}
+
+/* 화면 */
+.screen {
+    display: none;
+    height: 100vh;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.active {
+    display: flex;
+}
+
+/* 첫 화면 */
+#startScreen {
+    background: linear-gradient(135deg,#1a1a1a,#333);
+}
+
+/* 버튼 */
+button {
+    padding: 20px 30px;
+    font-size: 22px;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    margin: 10px;
+}
+
+/* 카드 */
+.card {
+    width: 180px;
+    height: 180px;
+    background: white;
+    color: black;
+    border-radius: 20px;
+    margin: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-size: 20px;
+    opacity: 0;
+    transform: scale(0.5);
+    transition: 0.5s;
+}
+
+.card.show {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.card img {
+    width: 80px;
+    height: 80px;
+}
+
+/* 카드 컨테이너 */
+#cardContainer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- 시작 화면 -->
+<div id="startScreen" class="screen active">
+    <h1>🎵 국악 랜덤 장단 게임</h1>
+    <button onclick="startGame()" style="background:#00ff99;">
+        🎲 교사 랜덤 배정
+    </button>
+</div>
+
+<!-- 게임 화면 -->
+<div id="gameScreen" class="screen">
+
+    <h1>🎴 국악 카드 장단</h1>
+
+    <div id="cardContainer"></div>
+
+    <button onclick="resetGame()" style="background:#ff5555;">
+        초기화 (첫 화면)
+    </button>
+
+</div>
+
+<script>
+
+const items = [
+    {name:"손", img:"https://cdn-icons-png.flaticon.com/512/1041/1041916.png"},
+    {name:"발", img:"https://cdn-icons-png.flaticon.com/512/616/616408.png"},
+    {name:"무릎", img:"https://cdn-icons-png.flaticon.com/512/2922/2922506.png"},
+    {name:"손가락", img:"https://cdn-icons-png.flaticon.com/512/709/709496.png"}
+];
+
+let sequence = [];
+
+// 게임 시작
+function startGame(){
+
+    // 화면 전환
+    document.getElementById("startScreen").classList.remove("active");
+    document.getElementById("gameScreen").classList.add("active");
+
+    // 랜덤 생성
+    sequence = [];
+    for(let i=0;i<5;i++){
+        sequence.push(items[Math.floor(Math.random()*items.length)]);
+    }
+
+    showCards();
+}
+
+// 카드 순차 등장
+function showCards(){
+
+    const container = document.getElementById("cardContainer");
+    container.innerHTML = "";
+
+    sequence.forEach((item, index) => {
+
+        const card = document.createElement("div");
+        card.className = "card";
+
+        card.innerHTML = `
+            <img src="${item.img}">
+            <div>${item.name}</div>
+        `;
+
+        container.appendChild(card);
+
+        setTimeout(() => {
+            card.classList.add("show");
+        }, index * 500);
+    });
+}
+
+// 초기화
+function resetGame(){
+    document.getElementById("gameScreen").classList.remove("active");
+    document.getElementById("startScreen").classList.add("active");
+
+    document.getElementById("cardContainer").innerHTML = "";
+}
+
+</script>
+
+</body>
+</html>
